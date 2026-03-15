@@ -1,0 +1,14 @@
+# Java / Maven
+target/
+*.class
+.mvn/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Docker & IDE
+.idea/
+.vscode/
+*.log
