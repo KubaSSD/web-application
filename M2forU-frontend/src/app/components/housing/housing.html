@@ -1,0 +1,287 @@
+<div class="text-center container-fluid mt-3">
+  <div class="row">
+    <div class="col-6">
+      <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+        <h1 class="m-0">{{ isOwnerView ? 'Strefa Właściciela' : 'Strefa Lokatora' }}</h1>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          (click)="toggleView()"
+          title="Zmień strefę"
+        >
+          <fa-icon [icon]="faSwap"></fa-icon>
+          {{ isOwnerView ? 'Przejdź do Lokatora' : 'Wróć do Właściciela' }}
+        </button>
+      </div>
+
+      <p class="description">
+        {{
+          isOwnerView
+            ? 'Tutaj możesz dodawać, modyfikować i usuwać swoje mieszkania'
+            : 'Mieszkania, które wynajmujesz od innych'
+        }}
+      </p>
+    </div>
+
+    <div class="col-6 d-flex justify-content-center align-items-center">
+      @if (isOwnerView) {
+      <button
+        type="button"
+        class="btn btn-primary func-btn w-25 me-3"
+        [routerLink]="['add']"
+        [queryParams]="{ editMode: false }"
+      >
+        <fa-icon [icon]="faAddProperty"></fa-icon>
+        Dodaj mieszkanie
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary func-btn w-25 me-3"
+        data-bs-toggle="modal"
+        data-bs-target="#groupModal"
+      >
+        Utwórz grupę mieszkań
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary func-btn w-25"
+        data-bs-toggle="modal"
+        data-bs-target="#deleteModal"
+      >
+        usuń grupę mieszkań
+      </button>
+      }
+    </div>
+  </div>
+  <hr />
+
+  @if (isLoading) {
+  <div class="text-center p-5">
+    <fa-icon [icon]="faSpinner" class="fa-spin" size="3x"></fa-icon>
+    <p class="mt-2">Ładowanie...</p>
+  </div>
+  } @else { @if (isOwnerView) {
+  <div>
+    @for (property of properties; track property.id) {
+    <div class="row">
+      <div class="col-2">
+        <h3>{{ property.title }}</h3>
+        <p>{{ property.description }}</p>
+      </div>
+
+      <div class="col-2">
+        <h5>Grupa:</h5>
+        <p class="mb-1">{{ getGroupName(property.propertyGroupId) }}</p>
+        @if(property.propertyGroupId != null){
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          (click)="goToStats(property.propertyGroupId)"
+        >
+          widok grupy
+        </button>
+        } @else {
+        <p>Brak grupy</p>
+        }
+      </div>
+
+      <div class="col-3">
+        <h3>Cena: {{ property.price }}</h3>
+        <p>Liczba pokoi: {{ property.roomCount }}</p>
+      </div>
+
+      <div class="col-5 d-flex align-items-center justify-content-end pe-5">
+        <button
+          type="button"
+          class="btn btn-primary func-btn me-2"
+          (click)="
+            property.propertyGroupId == null ? openAdd(property.id) : removeFromGroup(property.id)
+          "
+        >
+          @if(property.propertyGroupId == null){ Dodaj do grupy } @else { Usuń z grupy }
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary func-btn me-2"
+          (click)="promoteHouse(property.id)"
+        >
+          <fa-icon class="fa-lg me-1" [icon]="faCrown"></fa-icon>
+          Promuj
+        </button>
+
+        <button type="button" class="btn btn-primary func-btn me-2" (click)="goToInfo(property.id)">
+          <fa-icon class="fa-lg" [icon]="faCircleInfo"></fa-icon>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary func-btn me-2"
+          (click)="editProperty(property.id)"
+        >
+          <fa-icon [icon]="faEdit"></fa-icon>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary func-btn"
+          (click)="deleteProperty(property.id)"
+        >
+          <fa-icon [icon]="faTrash"></fa-icon>
+        </button>
+      </div>
+    </div>
+    <hr />
+    } @empty {
+    <p>Brak mieszkań.</p>
+    }
+  </div>
+  } @else {
+  <div>
+    @for (rented of properties; track rented.id) {
+    <div class="row">
+      <div class="col-4">
+        <h3>{{ rented.title }}</h3>
+        <p>{{ rented.description }}</p>
+      </div>
+      <div class="col-4">
+        <h3>Czynsz: {{ rented.price }}</h3>
+        <p>Pokoje: {{ rented.roomCount }}</p>
+      </div>
+      <div class="col-4 d-flex align-items-center justify-content-end">
+        <button
+          type="button"
+          class="btn btn-info func-btn text-white"
+          (click)="goToInfoForTenant(rented.id)"
+        >
+          <fa-icon class="fa-lg" [icon]="faCircleInfo"></fa-icon> Szczegóły
+        </button>
+      </div>
+    </div>
+    <hr />
+    } @empty {
+    <p>Nie wynajmujesz żadnych mieszkań.</p>
+    }
+  </div>
+  } }
+</div>
+
+<div
+  class="modal fade"
+  id="groupModal"
+  tabindex="-1"
+  aria-labelledby="groupModalLabel"
+  aria-hidden="true"
+  #groupModalElement
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="groupModalLabel">Kreator grupy mieszkań</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="groupForm">
+          <label class="form-label">Nazwa grupy</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Testowa grupa"
+            formControlName="name"
+          />
+
+          <label class="form-label">Opis grupy</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            formControlName="description"
+            #areaText
+          ></textarea>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+        <button
+          type="button"
+          class="btn btn-primary func-btn"
+          data-bs-dismiss="modal"
+          (click)="addGroup()"
+        >
+          Dodaj grupę
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="addModal"
+  tabindex="-1"
+  aria-labelledby="addModalLabel"
+  aria-hidden="true"
+  #addModalElement
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addModalLabel">Dodaj do grupy</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <select class="form-select" aria-label="Default select" [(ngModel)]="selectedGroupName">
+          @for(group of groups; track $index){
+          <option [ngValue]="group.id">{{ group.name }}</option>
+          }
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+        <button
+          type="button"
+          class="btn btn-primary func-btn"
+          data-bs-dismiss="modal"
+          (click)="addToGroup()"
+        >
+          Dodaj do grupy
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="deleteModal"
+  tabindex="-1"
+  aria-labelledby="deleteModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel">Usuń grupę mieszkań</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <select class="form-select" aria-label="Default select" [(ngModel)]="selectedGroupToDelete">
+          @for(group of groups; track $index){
+          <option [value]="group.id">{{ group.name }}</option>
+          }
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+        <button
+          type="button"
+          class="btn btn-primary func-btn"
+          data-bs-dismiss="modal"
+          (click)="deleteGroup()"
+        >
+          Usuń grupę
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

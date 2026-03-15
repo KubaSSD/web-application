@@ -1,0 +1,61 @@
+<h2 mat-dialog-title class="d-flex align-items-center gap-2">
+  <fa-icon [icon]="faCalendar" class="text-custom"></fa-icon>
+  Kalendarz wydarzeń
+</h2>
+
+<mat-dialog-content>
+  <div class="calendar-container">
+
+    <div class="calendar-wrapper shadow-sm">
+      <mat-calendar
+        [selected]="selectedDate"
+        (selectedChange)="onDateSelected($event)"
+        [dateClass]="dateClass">
+      </mat-calendar>
+    </div>
+
+    <div class="events-list">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0 fw-bold">
+              {{ selectedDate | date:'dd.MM.yyyy' }}
+          </h5>
+
+          @if(data.isOwner) {
+              <button class="btn btn-sm btn-custom" (click)="openAddEventDialog()">
+                  <fa-icon [icon]="faPlus"></fa-icon> Dodaj
+              </button>
+          }
+      </div>
+
+      <hr>
+
+      @if(selectedDayEvents.length === 0) {
+          <p class="text-muted fst-italic mt-3">Brak wydarzeń w tym dniu.</p>
+      } @else {
+          <div class="list-group">
+              @for(event of selectedDayEvents; track event.id) {
+                  <div class="list-group-item border-0 shadow-sm mb-2 rounded bg-light">
+                      <div class="d-flex justify-content-between align-items-start">
+                          <div>
+                              <h6 class="fw-bold mb-1">{{ event.title }}</h6>
+                              <p class="mb-0 small text-secondary">{{ event.description }}</p>
+                          </div>
+
+                          @if(data.isOwner) {
+                              <button class="btn btn-link text-danger p-0" (click)="deleteEvent(event.id!)">
+                                  <fa-icon [icon]="faTrash"></fa-icon>
+                              </button>
+                          }
+                      </div>
+                  </div>
+              }
+          </div>
+      }
+    </div>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="btn btn-secondary" (click)="close()">Zamknij</button>
+</mat-dialog-actions>

@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-center align-items-center">
+    <div class="login shadow-sm border text-center mt-5">
+        <div class="row mb-3">
+            <img src="logo.png" class="mb-2">
+            <h2>Logowanie</h2>
+            <hr/>
+        </div>
+        <form (ngSubmit)="onLogin()" [formGroup]="loginForm">
+            <div class="mb-3">
+                <label class="form-label">Email:</label>
+                <input type="text" class="form-control w-75 mx-auto" placeholder="test@domena.com" formControlName="email">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Hasło:</label>
+                <input type="password" class="form-control w-75 mx-auto" placeholder="********" formControlName="password">
+            </div>
+            @if (errorMessage){
+                <div>
+                    <p>{{errorMessage}}</p>
+                </div>
+            }
+            <button type="submit" class="btn btn-primary w-25 btn-login" >Zaloguj się</button>
+            <div class="mt-3 small-text">
+                Nie masz konta?
+                    <a routerLink="/register" class="text-primary fw-bold registration-link">
+                        Zarejestruj się
+                    </a>
+            </div>
+        </form>
+    </div>
+</div>
+

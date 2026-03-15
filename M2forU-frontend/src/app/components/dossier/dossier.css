@@ -1,0 +1,11 @@
+.btn{
+    border: none;
+}
+
+.func{
+    background-color: #84AE92;
+}
+
+.func:hover{
+    background-color: #5A827E;
+}

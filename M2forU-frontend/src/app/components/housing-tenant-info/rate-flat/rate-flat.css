@@ -1,0 +1,72 @@
+.rating-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.25rem 0;
+}
+
+textarea.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+    border-color: #84AE92;
+}
+
+.btn-green {
+    background-color: #84AE92;
+    border-color: #84AE92;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+    background-color: #0f840d;
+    border-color: #0f840d;
+    color: white;
+}
+
+.btn-green:disabled {
+    background-color: #bbfbbf;
+    border-color: #bbfbbf;
+    cursor: not-allowed;
+}
+
+.rating-circle {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+
+    border: 0.125rem solid #84AE92;
+    color: #84AE92;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    transition: all 0.2s ease-in-out;
+}
+
+.rating-circle:hover {
+    background-color: #e9ecef;
+    transform: scale(1.05);
+}
+
+.rating-circle.active {
+    background-color: #84AE92;
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0.25rem 0.625rem rgba(13, 253, 89, 0.4);
+}
+
+@media (max-width: 400px) {
+    .rating-circle {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1rem;
+    }
+    .rating-container {
+        gap: 0.5rem;
+    }
+}

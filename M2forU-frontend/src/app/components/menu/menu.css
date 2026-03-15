@@ -1,0 +1,34 @@
+.menu-container {
+    height: 6vh;
+    background-color: #5A827E;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.menu-elem {
+    background-color: #5A827E;
+    color: #FAFFCA;
+    transition: 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.menu-elem:hover {
+    background-color: #B9D4AA;
+    color: #5A827E;
+}
+
+a {
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+
+.menu-container .menu-elem:first-child {
+    background-color: #7ea18b;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1001;
+}

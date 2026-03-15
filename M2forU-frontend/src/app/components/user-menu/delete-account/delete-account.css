@@ -1,0 +1,14 @@
+.warning-text {
+      color: #f44336;
+      font-size: 1.2em;
+      margin-top: 8px;
+    }
+
+    .actions-spread {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 1rem;
+}

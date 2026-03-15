@@ -1,0 +1,22 @@
+.btn-custom-pay{
+    background-color: #84AE92;
+    color: white;
+}
+.bg-light-danger {
+    background-color: #fff5f5;
+}
+
+.bg-light-warning {
+    background-color: #fff3cd;
+}
+
+.text-dark-warning {
+    color: #664d03;
+}
+
+.list-group-item {
+    transition: transform 0.2s;
+}
+.list-group-item:hover {
+    transform: translateY(-2px);
+}

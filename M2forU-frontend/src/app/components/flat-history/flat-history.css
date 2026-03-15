@@ -1,0 +1,25 @@
+.icon-container {
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.list-group-item {
+    border-left: 4px solid transparent;
+}
+.list-group-item.bg-light {
+    border-left-color: #0d6efd;
+}
+.list-group-item.bg-white {
+    border-left-color: #84AE92;
+}
+.text-custom{
+    color: #84AE92;
+}
+.bg-green{
+    background-color: green;
+}
+.bg-yellow-custom{
+    background-color: #a39927;
+}

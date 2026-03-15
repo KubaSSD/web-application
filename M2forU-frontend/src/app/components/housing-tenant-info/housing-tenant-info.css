@@ -1,0 +1,21 @@
+.description{
+    color: rgb(147, 147, 147);
+}
+
+.info{
+    font-size: 1.1rem;
+}
+
+.func{
+    background-color: #84AE92;
+    border: none;
+}
+
+.func:hover{
+    background-color: #5A827E;
+}
+
+.btn-alert{
+    background-color: rgb(238, 97, 97);
+    color: white;
+}

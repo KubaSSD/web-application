@@ -1,0 +1,16 @@
+.login{
+    height: 60vh;
+    border-radius: 5%;
+    background-color: rgb(253, 253, 253);
+    padding: 1rem;
+    width: 30%;
+}
+
+.btn-login{
+    background-color: #84AE92;
+    border: none;
+}
+
+img{
+    scale: 60%;
+}

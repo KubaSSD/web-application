@@ -1,0 +1,20 @@
+.description{
+    color: rgb(147, 147, 147);
+}
+
+.btn-primary{
+    background-color: #84AE92;
+    border: none;
+}
+
+.btn-primary:hover{
+    background-color: #5A827E;
+}
+
+.func-btn{
+    height: 50%;
+}
+
+.w-40{
+    width: 40%;
+}

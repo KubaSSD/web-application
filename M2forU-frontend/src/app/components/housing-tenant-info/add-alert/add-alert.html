@@ -1,0 +1,28 @@
+<h2 mat-dialog-title class="d-flex align-items-center gap-2 text-danger">
+  <fa-icon [icon]="faAlert"></fa-icon>
+  Zgłoś problem
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="alertForm" class="d-flex flex-column gap-3 pt-2">
+
+    <div>
+      <label class="form-label fw-bold">Temat zgłoszenia</label>
+      <input type="text" class="form-control" placeholder="Co się zepsuło?/Jaki jest problem?" formControlName="title">
+    </div>
+
+    <div>
+      <label class="form-label fw-bold">Opis sytuacji</label>
+      <textarea class="form-control" rows="4"
+                placeholder="Opisz dokładnie co się stało..." formControlName="description"></textarea>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="btn btn-secondary me-2" (click)="close()">Anuluj</button>
+  <button class="btn btn-danger" [disabled]="alertForm.invalid" (click)="submit()">
+    Wyślij zgłoszenie
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,71 @@
+<div class="d-flex justify-content-center align-items-center container">
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register w-50 shadow-sm border p-4">
+
+    <div class="row mb-4">
+      <h2>Rejestracja</h2>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger" role="alert">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <div class="mb-3">
+      <label class="form-label">Imię:</label>
+      <input type="text" formControlName="firstName" class="form-control" placeholder=" ">
+      @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
+        <div class="text-danger small">
+          Imię jest wymagane.
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Nazwisko:</label>
+      <input type="text" formControlName="lastName" class="form-control" placeholder=" ">
+      @if (registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched) {
+        <div class="text-danger small">
+          Nazwisko jest wymagane.
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email:</label>
+      <input type="email" formControlName="email" class="form-control" placeholder="email@email.com">
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <div class="text-danger small">
+          @if (registerForm.get('email')?.errors?.['required']) {
+            <div>Email jest wymagany.</div>
+          }
+          @if (registerForm.get('email')?.errors?.['email']) {
+            <div>Wprowadź poprawny format emaila.</div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Hasło:</label>
+      <input type="password" formControlName="password" class="form-control" placeholder="******">
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+        <div class="text-danger small">
+          @if (registerForm.get('password')?.errors?.['required']) {
+            <div>Hasło jest wymagane.</div>
+          }
+          @if (registerForm.get('password')?.errors?.['minlength']) {
+            <div>Hasło musi mieć min. 6 znaków.</div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="d-flex justify-content-end">
+      <button type="submit" [disabled]="!registerForm.valid" class="btn btn-success mt-3 w-50">
+        Zarejestruj się
+      </button>
+    </div>
+  </form>
+</div>

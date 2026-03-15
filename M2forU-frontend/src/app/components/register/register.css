@@ -1,0 +1,24 @@
+.container {
+    height: 60vh;
+}
+.register {
+    max-width: 30rem;
+    padding: 1.875rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    margin-top: 10vh;
+}
+.text-danger {
+    font-size: 0.85rem;
+    text-align: left;
+    margin-top: 0.125rem;
+    display: block;
+}
+.alert-danger {
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+.btn-success {
+    margin-top: 1.25rem;
+    font-weight: bold;
+}

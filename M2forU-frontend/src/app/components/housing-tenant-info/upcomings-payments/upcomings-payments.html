@@ -1,0 +1,71 @@
+<h2 mat-dialog-title class="d-flex align-items-center gap-2">
+  <fa-icon [icon]="faMoney" class="text-primary"></fa-icon>
+  Twoje płatności
+</h2>
+
+<mat-dialog-content>
+
+  @if (payments.length === 0) {
+    <div class="text-center p-4 text-muted">
+      <fa-icon [icon]="faCheck" size="3x" class="mb-3 text-success"></fa-icon>
+      <p>Wszystko opłacone! Brak nadchodzących płatności.</p>
+    </div>
+  } @else {
+    <div class="list-group">
+      @for (pay of payments; track $index) {
+
+        <div class="list-group-item d-flex justify-content-between align-items-center mb-2 shadow-sm rounded border"
+
+             [class.border-danger]="!pay.paid && isOverdue(pay.date)"
+             [class.bg-light-danger]="!pay.paid && isOverdue(pay.date)"
+
+             [class.border-warning]="!pay.paid && isUpcoming(pay.date) && !isOverdue(pay.date)"
+             [class.bg-light-warning]="!pay.paid && isUpcoming(pay.date) && !isOverdue(pay.date)">
+
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h5 class="mb-0">{{ pay.type }}</h5>
+
+              @if (!pay.paid && isOverdue(pay.date)) {
+                <span class="badge bg-danger">Zaległe!</span>
+              }
+
+              @if (!pay.paid && isUpcoming(pay.date) && !isOverdue(pay.date)) {
+                <span class="badge bg-warning text-dark">Pilne</span>
+              }
+            </div>
+
+            <small class="text-muted">
+              Termin: {{ pay.date | date:'dd.MM.yyyy' }}
+
+              @if(!pay.paid && isUpcoming(pay.date) && !isOverdue(pay.date)) {
+                 <span class="text-warning fw-bold ms-1" style="font-size: 0.85em;">(< 7 dni)</span>
+              }
+            </small>
+          </div>
+
+          <div class="text-end">
+            <h5 class="mb-1 fw-bold">{{ pay.amount }} zł</h5>
+
+                    @if (!pay.paid) {
+                <button class="btn btn-sm btn-custom-pay"
+                        (click)="makePayment(pay)">
+                    Zapłać
+                </button>
+            } @else {
+                <span class="text-success fw-bold">
+                    <fa-icon [icon]="faCheck"></fa-icon> Opłacone
+                </span>
+            }
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="btn btn-secondary" (click)="close()">Zamknij</button>
+</mat-dialog-actions>

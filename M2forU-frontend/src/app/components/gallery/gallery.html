@@ -1,0 +1,57 @@
+<div class="mt-5 d-flex justify-content-center">
+  <div class="w-50">
+    <div class="row">
+      <div class="col-6">
+        <h2>
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="goBack()"
+            title="Wróć"
+          >
+            <fa-icon [icon]="faArrowLeft"></fa-icon>
+          </button>
+          Galeria zdjęć
+        </h2>
+        <p class="description mb-0">Tutaj znajdziesz wszystkie dodane do mieszkania zdjęcia</p>
+      </div>
+      <div class="col-6 text-center align-content-center">
+        <button type="button" class="btn btn-primary func mb-3" (click)="addPhoto()">
+          Dodaj zdjęcie
+        </button>
+        <input
+          class="form-control"
+          type="file"
+          id="fileInput"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+        />
+      </div>
+    </div>
+    <hr />
+
+    <div>
+      @for(photo of photos; track $index){
+      <div class="row">
+        <div class="col-8">
+          <p class="mb-0"><b>Zdjęcie: </b></p>
+          <p class="mb-0">{{ photo.url }}</p>
+        </div>
+        <div class="col-4 align-content-center text-end pb-4">
+          <button
+            type="button"
+            class="btn btn-primary func me-3"
+            (click)="downloadPhoto(photo.url)"
+          >
+            <fa-icon [icon]="faDownload"></fa-icon>
+          </button>
+          <button type="button" class="btn btn-primary func" (click)="deletePhoto(photo.id)">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+        </div>
+        <hr />
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+.description{
+    color: rgb(147, 147, 147);
+}
+
+form label{
+    font-weight: bold;
+}
+
+form input{
+    margin-bottom: 1rem;
+}
+
+form button{
+    background-color: #84AE92;
+    border: none;
+}

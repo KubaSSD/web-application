@@ -1,0 +1,58 @@
+<h2 mat-dialog-title class="d-flex align-items-center gap-2 text-danger">
+  <fa-icon [icon]="faAlert"></fa-icon>
+  Aktywne zgłoszenia
+</h2>
+
+<mat-dialog-content>
+  @if(isLoading) {
+    <div class="text-center p-3">
+        <fa-icon [icon]="faSpinner" spin="true" size="2x"></fa-icon>
+    </div>
+  } @else {
+    @if(alerts.length === 0) {
+        <div class="text-center p-4 text-muted">
+            <fa-icon [icon]="faCheck" size="3x" class="text-success mb-2"></fa-icon>
+            <p class="mb-0">Brak awarii! Wszystko działa.</p>
+        </div>
+    } @else {
+        <div class="list-group">
+            @for (alert of alerts; track alert.id) {
+                <div class="list-group-item d-flex flex-column gap-2 border shadow-sm mb-2"
+                     [class.border-danger]="alert.status === 'NEW'"
+                     [class.border-warning]="alert.status === 'IN_PROGRESS'">
+
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="mb-0 fw-bold">{{ alert.title }}</h5>
+
+                        @if(alert.status === 'NEW') {
+                            <span class="badge bg-danger">NOWE</span>
+                        } @else if (alert.status === 'IN_PROGRESS') {
+                            <span class="badge bg-warning text-dark">W TRAKCIE</span>
+                        }
+                    </div>
+
+                    <p class="mb-0">{{ alert.description }}</p>
+                    <small class="text-muted">{{ alert.createdAt | date:'short' }}</small>
+
+                    <div class="d-flex justify-content-end gap-2 mt-2">
+
+                        @if(alert.status === 'NEW') {
+                            <button class="btn btn-outline-primary btn-sm" (click)="markAsRead(alert)">
+                                <fa-icon [icon]="faEye"></fa-icon> Przeczytane
+                            </button>
+                        }
+
+                        <button class="btn btn-success btn-sm" (click)="resolveAlert(alert)">
+                            <fa-icon [icon]="faCheck"></fa-icon> Rozwiązane
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="btn btn-secondary" (click)="close()">Zamknij</button>
+</mat-dialog-actions>

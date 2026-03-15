@@ -1,0 +1,42 @@
+<h2 mat-dialog-title class="d-flex align-items-center gap-2">
+  <fa-icon [icon]="faCalendarPlus" class="text-custom"></fa-icon>
+  Dodaj wydarzenie
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="eventForm" class="d-flex flex-column gap-3 pt-2">
+
+    <div>
+      <label class="form-label fw-bold">Nazwa wydarzenia</label>
+      <input type="text"
+             class="form-control"
+             placeholder="np. Przegląd wentylacji"
+             formControlName="title">
+    </div>
+
+    <div>
+      <label class="form-label fw-bold">Data</label>
+      <input type="date"
+             class="form-control"
+             formControlName="eventDate">
+    </div>
+
+    <div>
+      <label class="form-label fw-bold">Opis (opcjonalnie)</label>
+      <textarea class="form-control"
+                rows="3"
+                placeholder="Dodatkowe informacje..."
+                formControlName="description"></textarea>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="btn btn-secondary me-2" (click)="close()">Anuluj</button>
+  <button class="btn btn-custom"
+          [disabled]="eventForm.invalid"
+          (click)="submit()">
+    Zapisz
+  </button>
+</mat-dialog-actions>

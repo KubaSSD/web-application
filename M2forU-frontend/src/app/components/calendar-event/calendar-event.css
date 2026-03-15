@@ -1,0 +1,68 @@
+.calendar-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    min-height: 450px;
+}
+
+.calendar-wrapper {
+    width: 360px;
+    min-width: 320px;
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding-bottom: 10px;
+}
+
+.events-list {
+    flex-grow: 1;
+    min-width: 300px;
+}
+
+.mat-calendar {
+    width: 100% !important;
+}
+
+.mat-calendar-header {
+    display: block !important;
+}
+
+.event-date .mat-calendar-body-cell-content::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #dc3545;
+}
+
+.mat-calendar-body-selected.event-date .mat-calendar-body-cell-content::after {
+    background-color: white;
+}
+
+
+.mat-calendar-body-selected {
+    background-color: #84AE92 !important;
+    color: white !important;
+}
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border-color: #84AE92 !important;
+}
+
+.mat-calendar-body-selected.event-date .mat-calendar-body-cell-content::after {
+    background-color: white;
+}
+
+.btn-custom{
+    color: white;
+    background-color: #84AE92;
+}
+
+.text-custom{
+    color: #84AE92;
+}

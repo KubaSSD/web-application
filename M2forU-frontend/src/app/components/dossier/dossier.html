@@ -1,0 +1,53 @@
+<div class="mt-5 d-flex justify-content-center">
+  <div class="w-50">
+    <div class="row">
+      <div class="col-6">
+        <h2>
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="goBack()"
+            title="Wróć"
+          >
+            <fa-icon [icon]="faArrowLeft"></fa-icon>
+          </button>
+          Wirtualna teczka
+        </h2>
+        <p class="description mb-0">
+          Tutaj znajdziesz wszystkie najważniejsze dokumenty, które zostały dodane do mieszkania
+        </p>
+      </div>
+      <div class="col-6 text-center align-content-center">
+        <button type="button" class="btn btn-primary func mb-3" (click)="addDocument()">
+          Dodaj dokument
+        </button>
+        <input class="form-control" type="file" id="fileInput" (change)="onFileSelected($event)" />
+      </div>
+    </div>
+    <hr />
+
+    <div>
+      @for(document of documents; track $index){
+      <div class="row">
+        <div class="col-8">
+          <p class="mb-0"><b>Nazwa dokumentu: </b>{{ document.name }}</p>
+          <p class="mb-2"><b>Data dodania: </b>{{ document.uploadDate | date : 'dd.MM.yyyy' }}</p>
+        </div>
+        <div class="col-4 align-content-center text-end pb-4">
+          <button
+            type="button"
+            class="btn btn-primary func me-3"
+            (click)="downloadDocument(document.url, document.name)"
+          >
+            <fa-icon [icon]="faDownload"></fa-icon>
+          </button>
+          <button type="button" class="btn btn-primary func" (click)="deleteDocument(document.id)">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+        </div>
+        <hr />
+      </div>
+      }
+    </div>
+  </div>
+</div>

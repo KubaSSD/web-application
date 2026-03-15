@@ -1,0 +1,310 @@
+<div class="mt-3 row p-4 me-0">
+  <div class="col-5">
+    <div>
+      <h2>
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          (click)="goBack()"
+          title="Wróć"
+        >
+          <fa-icon [icon]="faArrowLeft"></fa-icon>
+        </button>
+        Informacje o mieszkaniu
+      </h2>
+      <p class="description">
+        Tutaj znajdziesz informacje o mieszkaniu oraz możliwość modyfikacji części ustawień
+      </p>
+    </div>
+    <hr />
+    <div class="row">
+      <div class="p-1 col-6">
+        <h4>{{ property.title }}</h4>
+        <p class="description">{{ property.description }}</p>
+        <h5>Adres:</h5>
+        <p class="mb-0 info">
+          ul. {{ property.address.street }} {{ property.address.houseNumber }}
+        </p>
+        <p class="info">{{ property.address.zipCode }} {{ property.address.city }}</p>
+        <div class="d-flex align-items-baseline mb-3">
+          <h5 class="mb-0 me-3">Metraż:</h5>
+          <span class="info">{{ property.area }} m²</span>
+        </div>
+        <div class="d-flex align-items-baseline mb-3">
+          <h5 class="mb-0 me-3">Cena:</h5>
+          <span class="info">{{ property.price }} zł</span>
+        </div>
+        <div class="d-flex align-items-baseline mb-3">
+          <h5 class="mb-0 me-3">Liczba pokoi:</h5>
+          <span class="info">{{ property.roomCount }}</span>
+        </div>
+      </div>
+      <div class="col-6">
+        <h5>Obecny wynajmujący:</h5>
+        @if(property.tenantEmail != null){
+        <p>{{ property.tenantEmail }}</p>
+        <button type="button" class="btn btn-primary func" (click)="deleteTenant()">
+          zwolnij mieszkanie
+        </button>
+        } @else {
+        <p>Mieszkanie jest wolne</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="col-2 p-3 text-center">
+    <button
+      type="button"
+      class="btn btn-see-alerts mb-3 func w-100 position-relative"
+      (click)="openAlertsDialog()"
+    >
+      <fa-icon [icon]="faAlert" class="me-2"></fa-icon>
+      Awarie @if (newAlertsCount > 0) {
+      <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ newAlertsCount }}
+        <span class="visually-hidden">nowe zgłoszenia</span>
+      </span>
+      }
+    </button>
+    <button type="button" class="btn btn-primary mb-3 func w-100" (click)="openCalendar()">
+      <fa-icon [icon]="faCalendar" class="me-2"></fa-icon>
+      Kalendarz wydarzeń
+    </button>
+
+    <button type="button" class="btn btn-primary mb-3 func w-100" (click)="goTo('gallery')">
+      Galeria obrazów
+    </button>
+    <button type="button" class="btn btn-primary mb-3 func w-100" (click)="goTo('dossier')">
+      Wirtualna teczka
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary mb-3 func w-100"
+      (click)="fileService.generateContract(property, owner)"
+      [ngClass]="property.tenantEmail == null ? 'disabled' : ''"
+    >
+      Wygeneruj umowę
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary mb-3 func w-100"
+      (click)="openMail()"
+      [ngClass]="payments.length == 0 || property.tenantEmail == null ? 'disabled' : ''"
+    >
+      Wygeneruj mail
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary mb-3 func w-100"
+      data-bs-toggle="modal"
+      data-bs-target="#tenantModal"
+      [ngClass]="property.tenantEmail != null ? 'disabled' : ''"
+    >
+      Najemcy ({{ invitations.length }})
+    </button>
+    <button type="button" class="btn btn-primary mb-3 func w-100" (click)="activate()">
+      @if(property.active){ Ukryj mieszkanie } @else { Wystaw mieszkanie }
+    </button>
+  </div>
+
+  <div class="col-5 p-3">
+    <div class="text-end">
+      <button
+        type="button"
+        class="btn btn-primary func"
+        data-bs-toggle="modal"
+        data-bs-target="#paymentModal"
+      >
+        <fa-icon [icon]="faPlus"></fa-icon>
+        Dodaj opłatę
+      </button>
+    </div>
+    <hr />
+    <div class="limit">
+      @for (payment of payments; track $index) {
+      <div class="row">
+        <div class="col-4">
+          <p class="mb-0"><b>Typ:</b> {{ payment.type }}</p>
+          <p class="mb-0"><b>Do zapłaty:</b> {{ payment.amount }} zł</p>
+        </div>
+        <div class="col-4">
+          <p class="mb-0"><b>Data:</b></p>
+          <p class="mb-0">{{ payment.date }}</p>
+        </div>
+        <div class="col-4 text-center align-content-center">
+          <button type="button" class="btn btn-primary func me-2" (click)="fillData(payment)">
+            <fa-icon [icon]="faEdit"></fa-icon>
+          </button>
+          <button type="button" class="btn btn-primary func" (click)="deletePayment(payment.id)">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+        </div>
+      </div>
+      <hr />
+      }
+    </div>
+  </div>
+  <div class="col-12 border mt-3">
+    <app-chart [chart_labels]="getMonths()" [chart_data]="datasets"></app-chart>
+  </div>
+
+  <div
+    class="modal fade"
+    id="paymentModal"
+    #paymentModalElement
+    tabindex="-1"
+    aria-labelledby="paymentModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentModalLabel">
+            @if(editModal){ Modyfikuj opłatę } @else { Dodaj opłatę }
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="paymentForm"
+            (ngSubmit)="editModal ? editPayment() : addPayment()"
+            [formGroup]="paymentForm"
+          >
+            <label class="form-label">Ile do zapłaty:</label>
+            <input
+              type="number"
+              class="form-control w-50"
+              placeholder="500"
+              formControlName="amount"
+            />
+
+            <label class="form-label">Rodzaj opłaty:</label>
+            <select
+              class="form-select w-50"
+              formControlName="type"
+              aria-label="Default select example"
+            >
+              <option value="woda" selected>woda</option>
+              <option value="prąd">prąd</option>
+              <option value="gaz">gaz</option>
+              <option value="ogrzewanie">ogrzewanie</option>
+              <option value="czynsz">czynsz</option>
+              <option value="inne">inne</option>
+            </select>
+
+            <label class="form-label">Do kiedy trzeba zapłacić:</label>
+            <input type="date" class="form-control w-50" formControlName="date" />
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+          <button
+            type="submit"
+            form="paymentForm"
+            data-bs-dismiss="modal"
+            class="btn btn-primary func"
+          >
+            @if(editModal){ Modyfikuj opłatę } @else { Dodaj opłatę }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal fade"
+    id="tenantModal"
+    tabindex="-1"
+    aria-labelledby="tenantModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentModalLabel">Lista potencjalnych najemców</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          @for(tenant of invitations; track $index){
+          <div class="row mb-0">
+            <div class="col-4">
+              <p class="mb-1 fw-bold">Dane najemcy:</p>
+              <p class="mb-1">{{ tenant.firstName }} {{ tenant.lastName }}</p>
+            </div>
+            <div class="col-4">
+              <p class="mb-1 fw-bold">Data wysłania:</p>
+              <p class="mb-1">{{ tenant.sentAt | date : 'dd.MM.yyyy' }}</p>
+            </div>
+            <div class="col-4 align-content-center">
+              <button type="button" class="btn btn-primary func me-3" (click)="accept(tenant.id)">
+                <fa-icon [icon]="faCheck"></fa-icon>
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary reject"
+                (click)="deleteInvitation(tenant.id)"
+              >
+                <fa-icon [icon]="faReject"></fa-icon>
+              </button>
+            </div>
+          </div>
+          <hr class="mb-1 mt-1" />
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal fade"
+    id="mailModal"
+    #mailModalElement
+    tabindex="-1"
+    aria-labelledby="mailModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentModalLabel">Treść maila</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Adres odbiorcy</label>
+            <input type="email" class="form-control" [value]="property.tenantEmail" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Treść maila</label>
+            <textarea class="form-control" rows="5" #textToCopy>{{ paymentsText }}</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-primary func"
+            (click)="copyContent(textToCopy.value)"
+          >
+            @if(copied){ Skopiowano } @else { Kopiuj treść maila }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

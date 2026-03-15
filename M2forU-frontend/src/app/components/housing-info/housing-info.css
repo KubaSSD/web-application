@@ -1,0 +1,37 @@
+.description{
+    color: rgb(147, 147, 147);
+}
+
+.info{
+    font-size: 1.1rem;
+}
+
+.btn{
+    border: none;
+}
+
+.func{
+    background-color: #84AE92;
+}
+
+.func:hover{
+    background-color: #5A827E;
+}
+
+.reject{
+    background-color: #d98880;
+}
+
+.reject:hover{
+    background-color: #cc3429;
+}
+.btn-see-alerts{
+    color: white;
+    background-color: #84AE92;
+}
+
+.limit{
+    max-height: 40vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}

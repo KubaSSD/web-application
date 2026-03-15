@@ -1,0 +1,62 @@
+<h2 mat-dialog-title class="d-flex align-items-center gap-2">
+  <fa-icon [icon]="faHistory" class="text-custom"></fa-icon>
+  Historia wydarzeń
+</h2>
+
+<mat-dialog-content>
+  @if(isLoading) {
+    <div class="text-center p-4">
+        <p>Ładowanie historii...</p>
+    </div>
+  } @else {
+    @if(historyList.length === 0) {
+        <div class="text-center p-4 text-muted">
+            <p>Brak historii wydarzeń dla tego mieszkania.</p>
+        </div>
+    } @else {
+        <div class="list-group">
+            @for (item of historyList; track $index) {
+                <div class="list-group-item mb-2 border-0 shadow-sm rounded"
+                     [ngClass]="{'bg-light': item.type === 'EVENT', 'bg-white': item.type === 'REVIEW'}">
+
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="d-flex gap-3">
+                            <div class="icon-container mt-1">
+                                @if(item.type === 'EVENT') {
+                                    <fa-icon [icon]="faClipboardList" class="text-custom"></fa-icon>
+                                } @else {
+                                    <fa-icon [icon]="faUser"></fa-icon>
+                                }
+                            </div>
+
+                            <div>
+                                <h6 class="fw-bold mb-1 d-flex align-items-center">
+                                    {{ item.title }}
+
+                                    @if(item.type === 'REVIEW') {
+                                        <span class="ms-2 badge" [ngClass]="getRatingBadgeClass(item.rating)">
+                                            {{ item.rating }} <fa-icon [icon]="faStar"></fa-icon>
+                                        </span>
+                                    }
+                                </h6>
+                                <p class="mb-0 text-muted small">{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                        <div class="text-end" style="min-width: 90px;">
+                            <small class="text-secondary fw-bold">
+                                {{ item.date | date:'dd.MM.yyyy' }}
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+            }
+        </div>
+    }
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="btn btn-secondary" (click)="close()">Zamknij</button>
+</mat-dialog-actions>
